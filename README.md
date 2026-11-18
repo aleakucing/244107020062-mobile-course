@@ -24,7 +24,7 @@
 | **10** | AI Feature Integration | [`10-week-10-ai-feature-integration/`](./10-week-10-ai-feature-integration/) | Selesai |
 | **11** | Performance Optimization | [`11-week-11-performance-optimization/`](./11-week-11-performance-optimization/) | Selesai |
 | **12** | Testing & Quality Assurance | [`12-week-12-testing-quality-assurance/`](./12-week-12-testing-quality-assurance/) | Selesai |
-| **13** | CI/CD Automation | `13-week-13-ci-cd-automation/` | - |
+| **13** | CI/CD Automation | [`13-week-13-ci-cd-automation/`](./13-week-13-ci-cd-automation/) | Selesai |
 | **14** | Deployment & Monitoring | `14-week-14-deployment-monitoring/` | - |
 | **15** | Secure Mobile Development | `15-week-15-secure-mobile-development/` | - |
 | **16** | Final Project Expo | `16-week-16-final-project-expo/` | - |

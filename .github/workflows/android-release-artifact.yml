@@ -1,0 +1,66 @@
+name: android-release-artifact
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: 'Direktori proyek Flutter yang akan dibuild'
+        required: false
+        default: '13-week-13-ci-cd-automation'
+        type: choice
+        options:
+          - 13-week-13-ci-cd-automation
+          - 12-week-12-testing-quality-assurance
+          - 07-week-7-clean-architecture
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build_android:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ github.event.inputs.project || '13-week-13-ci-cd-automation' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.x'
+          channel: 'stable'
+          cache: true
+      - name: Install dependencies
+        run: flutter pub get
+      - name: Verify formatting
+        run: dart format --output=none --set-exit-if-changed .
+      - name: Run static analysis
+        run: flutter analyze --fatal-infos
+      - name: Run automated tests with coverage
+        run: flutter test --no-pub --coverage
+      # Folder android/ diabaikan oleh .gitignore pada repositori portofolio ini,
+      # sehingga runner membuat scaffold Android sementara sebelum build.
+      # Catatan: build ini memakai debug signing default template Flutter untuk
+      # verifikasi CI/internal â€” BUKAN release signing produksi Play Store.
+      # Release signing produksi wajib dikelola lewat GitHub Actions Secrets.
+      - name: Generate Android scaffold for CI build
+        run: flutter create --platforms=android --org id.ac.polinema .
+      - name: Build release APK
+        run: flutter build apk --release
+      - name: Build release AAB
+        run: flutter build appbundle --release
+      - name: Upload Android build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-builds
+          path: |
+            ${{ github.event.inputs.project || '13-week-13-ci-cd-automation' }}/build/app/outputs/flutter-apk/app-release.apk
+            ${{ github.event.inputs.project || '13-week-13-ci-cd-automation' }}/build/app/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 7
