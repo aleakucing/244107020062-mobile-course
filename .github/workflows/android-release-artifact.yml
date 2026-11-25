@@ -10,6 +10,7 @@ on:
         type: choice
         options:
           - 13-week-13-ci-cd-automation
+          - 14-week-14-deployment-monitoring
           - 12-week-12-testing-quality-assurance
           - 07-week-7-clean-architecture
   push:
