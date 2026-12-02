@@ -26,7 +26,7 @@
 | **12** | Testing & Quality Assurance | [`12-week-12-testing-quality-assurance/`](./12-week-12-testing-quality-assurance/) | Selesai |
 | **13** | CI/CD Automation | [`13-week-13-ci-cd-automation/`](./13-week-13-ci-cd-automation/) | Selesai |
 | **14** | Deployment & Monitoring | [`14-week-14-deployment-monitoring/`](./14-week-14-deployment-monitoring/) | Selesai |
-| **15** | Secure Mobile Development | `15-week-15-secure-mobile-development/` | - |
+| **15** | Secure Mobile Development | [`15-week-15-secure-mobile-development/`](./15-week-15-secure-mobile-development/) | Selesai |
 | **16** | Final Project Expo | `16-week-16-final-project-expo/` | - |
 
 ---

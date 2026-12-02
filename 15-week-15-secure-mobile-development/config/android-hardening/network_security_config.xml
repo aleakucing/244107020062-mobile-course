@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Salin ke android/app/src/main/res/xml/network_security_config.xml saat build rilis.
+  Memblokir cleartext HTTP dan menyiapkan pin sertifikat beserta backup pin.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">staging.example.ac.id</domain>
+        <!--
+          Aktifkan pin-set dengan hash SPKI SHA-256 asli dari server produksi + minimal
+          1 backup pin sebelum rilis agar rotasi sertifikat tidak memutus akses pengguna:
+          <pin-set expiration="2027-01-01">
+              <pin digest="SHA-256">PRIMARY_SPKI_PIN_BASE64==</pin>
+              <pin digest="SHA-256">BACKUP_SPKI_PIN_BASE64==</pin>
+          </pin-set>
+        -->
+    </domain-config>
+</network-security-config>
